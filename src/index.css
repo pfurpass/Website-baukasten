@@ -1,0 +1,184 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+  border: 0;
+  min-height: 100svh;
+  display: block;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f6f7f9;
+  color: #0f172a;
+}
+
+.dark body {
+  background: #0b0d12;
+  color: #e5e7eb;
+}
+
+/* Thin, discreet scrollbars */
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Canvas dot grid backdrop */
+.grid-bg {
+  background-image: radial-gradient(
+    rgba(100, 116, 139, 0.25) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+.dark .grid-bg {
+  background-image: radial-gradient(
+    rgba(148, 163, 184, 0.18) 1px,
+    transparent 1px
+  );
+}
+
+/* Drag-over pulse for drop zones */
+@keyframes dashPulse {
+  0%,
+  100% {
+    border-color: rgba(99, 102, 241, 0.55);
+  }
+  50% {
+    border-color: rgba(99, 102, 241, 1);
+  }
+}
+.drop-active {
+  animation: dashPulse 1s ease-in-out infinite;
+}
+
+/* Snap guide line */
+.snap-guide {
+  position: absolute;
+  background: #ef4444;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.snap-guide.v {
+  width: 1px;
+  top: 0;
+  bottom: 0;
+}
+.snap-guide.h {
+  height: 1px;
+  left: 0;
+  right: 0;
+}
+
+/* Contenteditable caret polish */
+[contenteditable="true"]:focus {
+  outline: 2px solid rgba(99, 102, 241, 0.6);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Hover / enter effects (identical to published CSS) */
+.bk-hover-lift {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.bk-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(16, 24, 40, 0.12);
+}
+.bk-hover-zoom {
+  transition: transform 0.2s ease;
+}
+.bk-hover-zoom:hover {
+  transform: scale(1.03);
+}
+.bk-hover-pulse:hover {
+  animation: bk-pulse 1.2s ease-in-out infinite;
+}
+@keyframes bk-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+.bk-enter-fade {
+  animation: bk-fade 0.5s ease;
+}
+.bk-enter-up {
+  animation: bk-up 0.5s ease;
+}
+.bk-enter-right {
+  animation: bk-right 0.5s ease;
+}
+.bk-enter-pop {
+  animation: bk-pop 0.4s ease;
+}
+@keyframes bk-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bk-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes bk-right {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes bk-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
